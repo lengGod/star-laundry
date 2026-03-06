@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { 
   Sparkles, 
-  Rocket, 
   CheckCircle2, 
   ArrowRight, 
   Check, 
@@ -40,9 +39,8 @@ export default function HomePage() {
             </nav>
             <div className="flex items-center gap-4">
               <Link href="/login">
-                <Button className="bg-[#0ddff2] text-slate-900 px-5 py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-all flex items-center gap-2 border-none">
-                  <Rocket className="w-4 h-4" />
-                  Pesan Sekarang
+                <Button className="bg-[#0ddff2] text-slate-900 px-5 py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-all border-none">
+                  Login
                 </Button>
               </Link>
             </div>
@@ -68,9 +66,10 @@ export default function HomePage() {
                   Solusi laundry modern untuk pakaian kesayangan Anda. Cepat, bersih, dan wangi sepanjang hari dengan teknologi pembersihan terkini.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                  <Link href="/register" className="w-full sm:w-auto">
+                  {/* Changed "Pesan Sekarang" button to only link to services section */}
+                  <Link href="#layanan" className="w-full sm:w-auto">
                     <Button size="lg" className="w-full bg-[#0ddff2] text-slate-900 px-8 py-7 rounded-xl font-bold text-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border-none">
-                      Pesan Sekarang
+                      Lihat Layanan
                       <ArrowRight className="w-5 h-5" />
                     </Button>
                   </Link>
@@ -87,7 +86,7 @@ export default function HomePage() {
                   <img 
                     className="w-full h-full object-cover" 
                     alt="Modern laundry room" 
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkSQpa3oQ1PmQF1XPHwHfmJFKqbazWU6eymT8T2_1t4T_b9quO5fsg6HVi7iOouA7ddwBylrfA_p3Ki87LP67_CE3rEQlS7StVcqn7hr7p5Jw9hHvrTpQz_aRrPRyCuxM9MgM_WlqTsXo-Lou0RmiwKby74CoS_qN6OGSWHk4zdxxhzIbeS-huern4hewiimAVEOI-2fMZIX0wqa8HxlLpuOpGmv9a8skiVFcTv90-ZSLkSt-Wy21jKdq4KNvYfIS4Fc-90_xjpc2l"
+                    src="https://images.unsplash.com/photo-1582233470686-ef9254d36ef5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                   />
                   <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-white/20">
                     <div className="w-12 h-12 rounded-full bg-[#0ddff2] flex items-center justify-center">
