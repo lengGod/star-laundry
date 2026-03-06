@@ -4,7 +4,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2, Shirt, Lock, Mail } from "lucide-react";
+import { Loader2, Sparkles, Lock, Mail, ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,90 +48,110 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-linear-to-br from-primary/10 via-background to-primary/5 p-4">
-      <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
-      
-      <Card className="w-full max-w-md shadow-xl border-primary/10 animate-in fade-in zoom-in duration-500">
-        <CardHeader className="space-y-2 text-center">
-          <div className="flex justify-center mb-2">
-            <div className="p-3 bg-primary rounded-2xl shadow-lg shadow-primary/20">
-              <Shirt className="w-8 h-8 text-primary-foreground" />
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#f5f8f8] p-4 font-sans overflow-hidden relative">
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#0ddff2]/5 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#0ddff2]/10 rounded-full blur-[120px]"></div>
+      </div>
+
+      <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-8 duration-700">
+        <div className="flex flex-col items-center mb-10">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-14 h-14 bg-white rounded-2xl shadow-xl shadow-[#0ddff2]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 border border-slate-100">
+              <Sparkles className="w-8 h-8 text-[#0ddff2]" />
             </div>
-          </div>
-          <CardTitle className="text-3xl font-bold tracking-tight">
-            StarLaundry
-          </CardTitle>
-          <CardDescription>
-            Masuk untuk mengelola layanan laundry Anda
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="name@example.com"
-                  className="pl-10"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
+            <span className="text-3xl font-black tracking-tight text-slate-900">
+              Star<span className="text-[#0ddff2]">Laundry</span>
+            </span>
+          </Link>
+        </div>
+
+        <Card className="border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-[2.5rem] overflow-hidden bg-white">
+          <CardHeader className="space-y-3 pt-10 px-10 text-center">
+            <CardTitle className="text-3xl font-black tracking-tight text-slate-900">
+              Selamat Datang
+            </CardTitle>
+            <CardDescription className="text-slate-500 font-medium text-base">
+              Masuk untuk mengelola cucian kesayangan Anda
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="px-10 pb-10">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="space-y-2.5">
+                <Label htmlFor="email" className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-widest text-[10px]">Email Address</Label>
+                <div className="relative group">
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 group-focus-within:text-[#0ddff2] transition-colors" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="nama@email.com"
+                    className="pl-12 h-14 rounded-2xl border-slate-100 bg-slate-50/50 focus-visible:ring-1 focus-visible:ring-[#0ddff2] transition-all font-medium"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
               </div>
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between ml-1">
+                  <Label htmlFor="password" className="text-sm font-bold text-slate-700 uppercase tracking-widest text-[10px]">Password</Label>
+                  <Link
+                    href="#"
+                    className="text-[10px] font-black text-[#0ddff2] hover:underline uppercase tracking-widest"
+                  >
+                    Lupa Password?
+                  </Link>
+                </div>
+                <div className="relative group">
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 group-focus-within:text-[#0ddff2] transition-colors" />
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="••••••••"
+                    className="pl-12 h-14 rounded-2xl border-slate-100 bg-slate-50/50 focus-visible:ring-1 focus-visible:ring-[#0ddff2] transition-all font-medium"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+              <Button 
+                type="submit" 
+                className="w-full h-14 rounded-2xl bg-[#0ddff2] text-slate-900 font-black text-lg hover:opacity-90 shadow-lg shadow-[#0ddff2]/20 transition-all border-none group mt-2" 
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    Memproses...
+                  </>
+                ) : (
+                  <span className="flex items-center justify-center gap-2">
+                    Masuk Sekarang
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                )}
+              </Button>
+            </form>
+          </CardContent>
+          <CardFooter className="flex flex-col space-y-4 border-t border-slate-50 p-8 bg-slate-50/50">
+            <div className="text-sm text-center font-medium text-slate-500">
+              Belum punya akun?{" "}
+              <Link
+                href="/register"
+                className="font-black text-[#0ddff2] hover:underline"
+              >
+                Daftar Gratis
+              </Link>
             </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password">Password</Label>
-                <Link
-                  href="#"
-                  className="text-sm font-medium text-primary hover:underline"
-                >
-                  Lupa password?
-                </Link>
-              </div>
-              <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type="password"
-                  className="pl-10"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-            <Button 
-              type="submit" 
-              className="w-full h-11 text-base font-semibold transition-all hover:scale-[1.01]" 
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Memproses...
-                </>
-              ) : (
-                "Masuk ke Akun"
-              )}
-            </Button>
-          </form>
-        </CardContent>
-        <CardFooter className="flex flex-col space-y-4 border-t pt-6 bg-muted/50 rounded-b-xl">
-          <div className="text-sm text-center text-muted-foreground">
-            Belum punya akun?{" "}
-            <Link
-              href="/register"
-              className="font-semibold text-primary hover:underline"
-            >
-              Daftar Sekarang
-            </Link>
-          </div>
-        </CardFooter>
-      </Card>
+          </CardFooter>
+        </Card>
+        
+        <p className="text-center mt-10 text-slate-400 text-xs font-medium">
+          © {new Date().getFullYear()} Star Laundry. Clean with love.
+        </p>
+      </div>
     </div>
   );
 }
