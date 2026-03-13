@@ -64,7 +64,12 @@ export function Sidebar() {
 
           <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
             {menuItems.map((item) => {
-              const isActive = pathname === item.href;
+              // Jika href adalah /dashboard, check exact match. 
+              // Jika lainnya, check apakah pathname dimulai dengan href tersebut.
+              const isActive = item.href === "/dashboard" 
+                ? pathname === "/dashboard" 
+                : pathname.startsWith(item.href);
+              
               return (
                 <Link
                   key={item.href}
