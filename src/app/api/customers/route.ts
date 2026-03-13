@@ -19,10 +19,20 @@ export async function GET() {
     const customers = await prisma.customer.findMany({
       orderBy: { createdAt: "desc" },
     });
-    return NextResponse.json(customers);
+    
+    // Manually stringify to handle BigInt
+    return new NextResponse(
+      JSON.stringify(customers, (key, value) =>
+        typeof value === "bigint" ? value.toString() : value
+      ),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   } catch (error) {
     console.error("[GET_CUSTOMERS]", error);
-    return new NextResponse("Internal Server Error", { status: 500 });
+    return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
   }
 }
 
@@ -31,10 +41,7 @@ export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
 
   if (!session || (session.user.role !== UserRole.ADMIN && session.user.role !== UserRole.KASIR)) {
-    return new NextResponse(JSON.stringify({ message: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
   try {
@@ -42,7 +49,7 @@ export async function POST(req: Request) {
     const { name, phone, address } = body;
 
     if (!name || !phone) {
-      return new NextResponse("Missing required fields: name or phone", { status: 400 });
+      return NextResponse.json({ message: "Nama dan nomor telepon wajib diisi." }, { status: 400 });
     }
 
     // Check if customer with this phone number already exists
@@ -51,9 +58,7 @@ export async function POST(req: Request) {
     });
 
     if (existingCustomer) {
-      return new NextResponse("Customer with this phone number already exists", {
-        status: 409,
-      });
+      return NextResponse.json({ message: "Nomor telepon sudah digunakan pelanggan lain." }, { status: 409 });
     }
 
     const newCustomer = await prisma.customer.create({
@@ -67,6 +72,6 @@ export async function POST(req: Request) {
     return NextResponse.json(newCustomer, { status: 201 });
   } catch (error) {
     console.error("[POST_CUSTOMER]", error);
-    return new NextResponse("Internal Server Error", { status: 500 });
+    return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
   }
 }

@@ -7,22 +7,19 @@ import { UserRole } from "@prisma/client";
 // GET a single customer by ID
 export async function GET(
   req: Request,
-  { params }: { params: { customerId: string } },
+  { params }: { params: Promise<{ customerId: string }> },
 ) {
   const session = await getServerSession(authOptions);
 
   if (!session || (session.user.role !== UserRole.ADMIN && session.user.role !== UserRole.KASIR)) {
-    return new NextResponse(JSON.stringify({ message: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const { customerId } = params;
+    const { customerId } = await params;
 
     if (!customerId) {
-      return new NextResponse("Customer ID is required", { status: 400 });
+      return NextResponse.json({ message: "Customer ID is required" }, { status: 400 });
     }
 
     const customer = await prisma.customer.findUnique({
@@ -30,40 +27,57 @@ export async function GET(
     });
 
     if (!customer) {
-      return new NextResponse("Customer not found", { status: 404 });
+      return NextResponse.json({ message: "Customer not found" }, { status: 404 });
     }
 
-    return NextResponse.json(customer);
+    return new NextResponse(
+      JSON.stringify(customer, (key, value) =>
+        typeof value === "bigint" ? value.toString() : value
+      ),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   } catch (error) {
     console.error("[GET_CUSTOMER_BY_ID]", error);
-    return new NextResponse("Internal Server Error", { status: 500 });
+    return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
   }
 }
 
 // PUT/PATCH an existing customer by ID
 export async function PUT(
   req: Request,
-  { params }: { params: { customerId: string } },
+  { params }: { params: Promise<{ customerId: string }> },
 ) {
   const session = await getServerSession(authOptions);
 
   if (!session || (session.user.role !== UserRole.ADMIN && session.user.role !== UserRole.KASIR)) {
-    return new NextResponse(JSON.stringify({ message: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const { customerId } = params;
+    const { customerId } = await params;
     const body = await req.json();
     const { name, phone, address } = body;
 
     if (!customerId) {
-      return new NextResponse("Customer ID is required", { status: 400 });
+      return NextResponse.json({ message: "Customer ID is required" }, { status: 400 });
     }
     if (!name || !phone) {
-      return new NextResponse("Missing required fields: name or phone", { status: 400 });
+      return NextResponse.json({ message: "Nama dan nomor telepon wajib diisi." }, { status: 400 });
+    }
+
+    // Check if phone number already exists for ANOTHER customer
+    const existingCustomer = await prisma.customer.findFirst({
+      where: { 
+        phone,
+        NOT: { id: customerId }
+      },
+    });
+
+    if (existingCustomer) {
+      return NextResponse.json({ message: "Nomor telepon sudah digunakan pelanggan lain." }, { status: 409 });
     }
 
     const updatedCustomer = await prisma.customer.update({
@@ -71,41 +85,46 @@ export async function PUT(
       data: { name, phone, address },
     });
 
-    return NextResponse.json(updatedCustomer);
+    return new NextResponse(
+      JSON.stringify(updatedCustomer, (key, value) =>
+        typeof value === "bigint" ? value.toString() : value
+      ),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   } catch (error) {
     console.error("[PUT_CUSTOMER]", error);
-    return new NextResponse("Internal Server Error", { status: 500 });
+    return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
   }
 }
 
 // DELETE a customer by ID
 export async function DELETE(
   req: Request,
-  { params }: { params: { customerId: string } },
+  { params }: { params: Promise<{ customerId: string }> },
 ) {
   const session = await getServerSession(authOptions);
 
   if (!session || (session.user.role !== UserRole.ADMIN && session.user.role !== UserRole.KASIR)) {
-    return new NextResponse(JSON.stringify({ message: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const { customerId } = params;
+    const { customerId } = await params;
 
     if (!customerId) {
-      return new NextResponse("Customer ID is required", { status: 400 });
+      return NextResponse.json({ message: "Customer ID is required" }, { status: 400 });
     }
 
     await prisma.customer.delete({
       where: { id: customerId },
     });
 
-    return new NextResponse(null, { status: 204 }); // No content for successful deletion
+    return new NextResponse(null, { status: 204 }); 
   } catch (error) {
     console.error("[DELETE_CUSTOMER]", error);
-    return new NextResponse("Internal Server Error", { status: 500 });
+    return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
   }
 }
