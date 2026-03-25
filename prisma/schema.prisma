@@ -48,6 +48,17 @@ model User {
   updatedAt DateTime @updatedAt
 }
 
+model StoreSettings {
+  id        String   @id @default("default")
+  name      String   @default("Star Laundry")
+  address   String   @default("Jl. Sudirman No. 123")
+  phone     String   @default("081234567890")
+  email     String   @default("contact@starlaundry.id")
+  website   String?
+  tax       Float    @default(0)
+  updatedAt DateTime @updatedAt
+}
+
 model Customer {
   id        String   @id @default(cuid())
   name      String
