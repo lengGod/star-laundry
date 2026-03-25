@@ -79,7 +79,12 @@ export default function LoginPage() {
           <CardContent className="px-10 pb-10">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2.5">
-                <Label htmlFor="email" className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-widest text-[10px]">Email Address</Label>
+                <Label
+                  htmlFor="email"
+                  className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-widest text-[10px]"
+                >
+                  Email Address
+                </Label>
                 <div className="relative group">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 group-focus-within:text-[#0ddff2] transition-colors" />
                   <Input
@@ -95,7 +100,12 @@ export default function LoginPage() {
               </div>
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between ml-1">
-                  <Label htmlFor="password" className="text-sm font-bold text-slate-700 uppercase tracking-widest text-[10px]">Password</Label>
+                  <Label
+                    htmlFor="password"
+                    className="text-sm font-bold text-slate-700 uppercase tracking-widest text-[10px]"
+                  >
+                    Password
+                  </Label>
                   <Link
                     href="#"
                     className="text-[10px] font-black text-[#0ddff2] hover:underline uppercase tracking-widest"
@@ -116,9 +126,9 @@ export default function LoginPage() {
                   />
                 </div>
               </div>
-              <Button 
-                type="submit" 
-                className="w-full h-14 rounded-2xl bg-[#0ddff2] text-slate-900 font-black text-lg hover:opacity-90 shadow-lg shadow-[#0ddff2]/20 transition-all border-none group mt-2" 
+              <Button
+                type="submit"
+                className="w-full h-14 rounded-2xl bg-[#0ddff2] text-slate-900 font-black text-lg hover:opacity-90 shadow-lg shadow-[#0ddff2]/20 transition-all border-none group mt-2"
                 disabled={isLoading}
               >
                 {isLoading ? (
@@ -135,19 +145,9 @@ export default function LoginPage() {
               </Button>
             </form>
           </CardContent>
-          <CardFooter className="flex flex-col space-y-4 border-t border-slate-50 p-8 bg-slate-50/50">
-            <div className="text-sm text-center font-medium text-slate-500">
-              Belum punya akun?{" "}
-              <Link
-                href="/register"
-                className="font-black text-[#0ddff2] hover:underline"
-              >
-                Daftar Gratis
-              </Link>
-            </div>
-          </CardFooter>
+          <CardFooter className="flex flex-col space-y-4 border-t border-slate-50 p-8 bg-slate-50/50"></CardFooter>
         </Card>
-        
+
         <p className="text-center mt-10 text-slate-400 text-xs font-medium">
           © {new Date().getFullYear()} Star Laundry. Clean with love.
         </p>
