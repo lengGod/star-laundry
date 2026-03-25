@@ -22,7 +22,7 @@ const menuItems = [
   { icon: Users, label: "Pelanggan", href: "/dashboard/customers" },
   { icon: ShoppingBag, label: "Pesanan", href: "/dashboard/orders" },
   { icon: Tags, label: "Layanan", href: "/dashboard/services" },
-  { icon: History, label: "Transaksi", href: "/dashboard/transactions" },
+  { icon: History, label: "Laporan", href: "/dashboard/reports" },
   { icon: Settings, label: "Pengaturan", href: "/dashboard/settings" },
 ];
 

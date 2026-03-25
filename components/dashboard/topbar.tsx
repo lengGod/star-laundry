@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Search, User, LogOut } from "lucide-react";
+import { Bell, Search, User, LogOut, Settings } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { 
@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
 import { signOut, useSession } from "next-auth/react";
+import Link from "next/link";
 
 export function Topbar() {
   const { data: session } = useSession();
@@ -58,9 +59,11 @@ export function Topbar() {
               Akun Saya
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="bg-slate-50" />
-            <DropdownMenuItem className="cursor-pointer rounded-xl p-3 focus:bg-slate-50 transition-colors">
-              <User className="mr-3 h-4 w-4 text-slate-400" />
-              <span className="font-medium">Profil Lengkap</span>
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/settings" className="cursor-pointer rounded-xl p-3 focus:bg-slate-50 transition-colors flex items-center">
+                <Settings className="mr-3 h-4 w-4 text-slate-400" />
+                <span className="font-medium text-slate-900">Pengaturan</span>
+              </Link>
             </DropdownMenuItem>
             <DropdownMenuItem 
               className="cursor-pointer rounded-xl p-3 focus:bg-red-50 text-red-500 transition-colors mt-1" 
